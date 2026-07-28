@@ -85,6 +85,16 @@ class EnquiryController extends Controller
         ]);
     }
 
+    public function destroy(Enquiry $enquiry)
+    {
+        $enquiry->delete();
+
+        return response()->json([
+            'message' => 'Enquiry deleted successfully',
+            'stats' => $this->getStats(),
+        ]);
+    }
+
     public function export(Request $request)
     {
         $query = Enquiry::query();

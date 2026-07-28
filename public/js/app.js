@@ -124,11 +124,29 @@ function renderTable(enquiries) {
         let actionHtml = '';
 
         if (e.status === 'New') {
-            actionHtml = `<button class="btn-action" onclick="updateStatus(${e.id}, 'Contacted')">Mark Contacted</button>`;
+            actionHtml = `
+        <button class="btn-action" onclick="updateStatus(${e.id}, 'Contacted')">
+            Mark Contacted
+        </button>
+        <button class="btn-delete" onclick="deleteEnquiry(${e.id})">
+            Delete
+        </button>
+    `;
         } else if (e.status === 'Contacted') {
-            actionHtml = `<button class="btn-action" onclick="updateStatus(${e.id}, 'Closed')">Mark Closed</button>`;
+            actionHtml = `
+        <button class="btn-action" onclick="updateStatus(${e.id}, 'Closed')">
+            Mark Closed
+        </button>
+        <button class="btn-delete" onclick="deleteEnquiry(${e.id})">
+            Delete
+        </button>
+    `;
         } else {
-            actionHtml = `<span class="no-action">—</span>`;
+            actionHtml = `
+        <button class="btn-delete" onclick="deleteEnquiry(${e.id})">
+            Delete
+        </button>
+    `;
         }
 
         return `
@@ -164,6 +182,28 @@ function updateStatus(id, status) {
         error: function () {
             alert('Could not update status');
         },
+    });
+}
+
+function deleteEnquiry(id) {
+
+    if (!confirm('Are you sure you want to delete this enquiry?')) {
+        return;
+    }
+
+    $.ajax({
+        url: '/api/enquiries/' + id,
+        method: 'DELETE',
+        dataType: 'json',
+
+        success: function (data) {
+            updateStats(data.stats);
+            loadEnquiries();
+        },
+
+        error: function () {
+            alert('Could not delete enquiry');
+        }
     });
 }
 

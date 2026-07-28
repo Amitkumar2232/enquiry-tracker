@@ -10,4 +10,5 @@ Route::prefix('api')->group(function () {
     Route::get('/enquiries', [EnquiryController::class, 'index']);
     Route::post('/enquiries', [EnquiryController::class, 'store']);
     Route::put('/enquiries/{enquiry}', [EnquiryController::class, 'update']);
+    Route::delete('/enquiries/{enquiry}', [EnquiryController::class, 'destroy']);
 });

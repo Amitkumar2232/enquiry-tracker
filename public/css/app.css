@@ -489,3 +489,19 @@ body {
         justify-content: center;
     }
 }
+
+.btn-delete {
+    margin-left: 8px;
+    padding: 6px 14px;
+    border: 1px solid #dc3545;
+    border-radius: 20px;
+    background: #fff;
+    color: #dc3545;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-delete:hover {
+    background: #dc3545;
+    color: #fff;
+}
